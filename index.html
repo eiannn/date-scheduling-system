@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Schedule for My Bby Girl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --soft-pink: #ff8fc7;
+      --rose-pink: #ff4f9c;
+      --hot-pink: #ff2f91;
+      --deep-violet: #38105f;
+      --violet: #773cff;
+      --lavender: #f5e8ff;
+      --warm-peach: #ffd0b8;
+      --glass: rgba(255, 255, 255, 0.2);
+      --glass-strong: rgba(255, 255, 255, 0.4);
+      --text: #3d155e;
+      --muted: #7a5684;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: #7b3ad0;
+    }
+
+    .background-photo,
+    .moving-gradient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .background-photo {
+      z-index: -4;
+      background-image:
+        linear-gradient(135deg, rgba(255, 143, 199, 0.32), rgba(56, 16, 95, 0.42)),
+        url("kiss.jpg");
+      background-position: center;
+      background-size: cover;
+      filter: saturate(1.18) brightness(0.92);
+    }
+
+    .moving-gradient {
+      z-index: -3;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 208, 184, 0.72), transparent 26rem),
+        radial-gradient(circle at 80% 20%, rgba(245, 232, 255, 0.52), transparent 28rem),
+        linear-gradient(120deg, rgba(255, 79, 156, 0.44), rgba(255, 208, 184, 0.28), rgba(172, 128, 255, 0.38), rgba(56, 16, 95, 0.5));
+      background-size: 220% 220%;
+      animation: movingGradient 16s ease-in-out infinite;
+    }
+
+    .moving-gradient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(43, 10, 72, 0.14);
+      backdrop-filter: blur(1.5px);
+    }
+
+    @keyframes movingGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .romantic-stage {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 1.25rem;
+      isolation: isolate;
+    }
+
+    .page-title {
+      position: fixed;
+      top: clamp(0.8rem, 3.5vw, 1.8rem);
+      left: 50%;
+      z-index: -1;
+      width: min(92vw, 44rem);
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.96);
+      text-align: center;
+      text-shadow: 0 0 22px rgba(56, 16, 95, 0.36);
+    }
+
+    .page-title h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 6vw, 4.25rem);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .page-title p {
+      margin: 0.6rem auto 0;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(0.92rem, 2vw, 1.03rem);
+      line-height: 1.55;
+    }
+
+    .hearts,
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hearts {
+      z-index: -2;
+    }
+
+    .confetti-layer {
+      z-index: 1095;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -4rem;
+      left: var(--left);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: var(--size);
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(255, 47, 145, 0.78);
+      animation: floatHeart var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.82);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.86;
+      }
+      54% {
+        transform: translate3d(var(--drift), -54vh, 0) rotate(15deg) scale(1);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift) * -0.45), -108vh, 0) rotate(-16deg) scale(1.18);
+        opacity: 0;
+      }
+    }
+
+    .heart-confetti {
+      position: fixed;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--size);
+      line-height: 1;
+      text-shadow: 0 0 16px rgba(255, 255, 255, 0.78), 0 0 28px rgba(255, 47, 145, 0.72);
+      animation: heartConfetti 1.35s ease-out forwards;
+    }
+
+    @keyframes heartConfetti {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.45);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--move-x), var(--move-y), 0) rotate(var(--rotate)) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .modal {
+      --bs-modal-width: min(92vw, 34.5rem);
+    }
+
+    .modal-backdrop.show {
+      opacity: 0.18;
+    }
+
+    .modal.fade .modal-dialog {
+      transform: translateY(1.5rem) scale(0.96);
+      transition: transform 0.36s ease, opacity 0.36s ease;
+    }
+
+    .modal.show .modal-dialog {
+      animation: modalPop 0.46s cubic-bezier(0.2, 0.86, 0.26, 1.18);
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes modalPop {
+      0% {
+        transform: translateY(1.2rem) scale(0.94);
+      }
+      68% {
+        transform: translateY(-0.25rem) scale(1.02);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-modal {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 30px;
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.18)),
+        rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 0 0 1px rgba(255, 79, 156, 0.22),
+        0 0 42px rgba(255, 79, 156, 0.3),
+        0 0 62px rgba(119, 60, 255, 0.24),
+        0 28px 80px rgba(56, 16, 95, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .glass-modal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.34), transparent 15rem),
+        radial-gradient(circle at 100% 100%, rgba(255, 143, 199, 0.24), transparent 16rem);
+      pointer-events: none;
+    }
+
+    .modal-drag-handle {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 0.85rem 1rem 0;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .modal-drag-handle span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 18px rgba(255, 79, 156, 0.24);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .modal-drag-handle:active,
+    .modal-dialog.dragging .modal-drag-handle {
+      cursor: grabbing;
+    }
+
+    .modal-dialog.dragging {
+      transition: none !important;
+    }
+
+    .modal-body {
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.35rem, 5vw, 2.55rem);
+    }
+
+    .modal-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 0 22px rgba(255, 79, 156, 0.24);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .romantic-heading {
+      margin: 0;
+      color: var(--deep-violet);
+      font-size: clamp(1.58rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+
+    .heartbeat-title {
+      animation: heartbeat 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0%,
+      42%,
+      70%,
+      100% {
+        transform: scale(1);
+      }
+      52% {
+        transform: scale(1.035);
+      }
+      60% {
+        transform: scale(0.99);
+      }
+    }
+
+    .romantic-copy {
+      margin: 0.8rem auto 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .button-playground {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      min-height: 5.25rem;
+      margin: 1.4rem auto 0;
+      padding: 0.45rem;
+    }
+
+    .btn-romance {
+      min-width: 9.5rem;
+      min-height: 3rem;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-romance:hover,
+    .btn-romance:focus-visible {
+      color: #fff;
+      filter: saturate(1.08);
+      transform: translateY(-2px) scale(1.025);
+    }
+
+    .btn-yes {
+      position: relative;
+      z-index: 4;
+      background: linear-gradient(135deg, var(--hot-pink), var(--violet));
+      box-shadow:
+        0 0 18px rgba(255, 47, 145, 0.7),
+        0 0 38px rgba(119, 60, 255, 0.48),
+        0 14px 26px rgba(255, 47, 145, 0.24);
+    }
+
+    .btn-yes:hover,
+    .btn-yes:focus-visible {
+      box-shadow:
+        0 0 28px rgba(255, 47, 145, 0.92),
+        0 0 56px rgba(119, 60, 255, 0.64),
+        0 18px 34px rgba(255, 47, 145, 0.32);
+    }
+
+    .btn-no {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(135deg, #ffbd84, var(--rose-pink));
+      box-shadow:
+        0 0 16px rgba(255, 189, 132, 0.7),
+        0 0 34px rgba(255, 79, 156, 0.48);
+    }
+
+    .view-button-wrap {
+      max-width: 22rem;
+      margin: 0.35rem auto 0;
+    }
+
+    .btn-soft {
+      min-height: 2.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 999px;
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.28), 0 0 28px rgba(255, 79, 156, 0.22);
+      font-weight: 700;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-soft:hover,
+    .btn-soft:focus-visible {
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 42px rgba(255, 79, 156, 0.34);
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .btn-danger-love {
+      min-height: 2.95rem;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff5f7e, #9b42ff);
+      box-shadow: 0 0 18px rgba(255, 95, 126, 0.52), 0 0 36px rgba(155, 66, 255, 0.34);
+      font-weight: 700;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-danger-love:hover,
+    .btn-danger-love:focus-visible {
+      color: #fff;
+      box-shadow: 0 0 26px rgba(255, 95, 126, 0.72), 0 0 48px rgba(155, 66, 255, 0.5);
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .love-form {
+      margin-top: 1.35rem;
+    }
+
+    .form-label {
+      margin-bottom: 0.45rem;
+      color: var(--deep-violet);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .form-control {
+      min-height: 3.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: 18px;
+      color: var(--text);
+      background-color: rgba(255, 255, 255, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    .form-control::placeholder {
+      color: rgba(122, 86, 132, 0.8);
+    }
+
+    .form-control:focus {
+      border-color: rgba(255, 47, 145, 0.7);
+      color: var(--text);
+      background-color: rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 0 0 0.18rem rgba(255, 47, 145, 0.17),
+        0 0 24px rgba(255, 47, 145, 0.24);
+    }
+
+    .invalid-feedback {
+      color: #8b1f62;
+      font-weight: 600;
+    }
+
+    .form-actions,
+    .schedule-actions {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .form-actions {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .schedule-actions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sweet-message {
+      display: none;
+      margin-top: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 18px;
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.38);
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(255, 79, 156, 0.2);
+    }
+
+    .sweet-message.show {
+      display: block;
+      animation: softReveal 0.34s ease;
+    }
+
+    @keyframes softReveal {
+      from {
+        transform: translateY(0.35rem);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .shake-now {
+      animation: cuteShake 0.42s ease;
+    }
+
+    @keyframes cuteShake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      18% {
+        transform: translateX(-8px);
+      }
+      36% {
+        transform: translateX(7px);
+      }
+      54% {
+        transform: translateX(-5px);
+      }
+      72% {
+        transform: translateX(4px);
+      }
+    }
+
+    .schedule-card {
+      display: none;
+      margin-top: 1.35rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 24px rgba(255, 79, 156, 0.16);
+    }
+
+    .schedule-card.show {
+      display: block;
+      animation: scheduleReveal 0.48s ease both;
+    }
+
+    @keyframes scheduleReveal {
+      from {
+        transform: translateY(0.65rem) scale(0.98);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.86rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+    }
+
+    .schedule-row:last-child {
+      border-bottom: 0;
+    }
+
+    .schedule-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .schedule-value {
+      max-width: 62%;
+      color: var(--deep-violet);
+      font-weight: 700;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      display: none;
+      margin-top: 1.35rem;
+      padding: 1.2rem;
+      border: 1px dashed rgba(255, 255, 255, 0.68);
+      border-radius: 24px;
+      color: var(--deep-violet);
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .empty-state.show {
+      display: block;
+      animation: softReveal 0.36s ease both;
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 1100;
+      min-height: 2.8rem;
+      max-width: calc(100vw - 2rem);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 47, 145, 0.92), rgba(119, 60, 255, 0.92));
+      box-shadow:
+        0 0 18px rgba(255, 47, 145, 0.68),
+        0 0 38px rgba(119, 60, 255, 0.48),
+        0 12px 24px rgba(56, 16, 95, 0.24);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .music-toggle:hover,
+    .music-toggle:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 0 26px rgba(255, 47, 145, 0.84),
+        0 0 52px rgba(119, 60, 255, 0.6),
+        0 16px 30px rgba(56, 16, 95, 0.28);
+    }
+
+    @media (max-width: 575.98px) {
+      .modal {
+        --bs-modal-width: calc(100vw - 1rem);
+      }
+
+      .modal-dialog {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .button-playground {
+        gap: 0.7rem;
+      }
+
+      .btn-romance {
+        min-width: 8rem;
+      }
+
+      .form-actions,
+      .schedule-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .schedule-value {
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .music-toggle {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .button-playground {
+        min-height: 8.8rem;
+        flex-direction: column;
+      }
+
+      .btn-romance {
+        width: min(100%, 16rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-photo" aria-hidden="true"></div>
+  <div class="moving-gradient" aria-hidden="true"></div>
+
+  <main class="romantic-stage">
+    <div class="page-title" aria-hidden="true">
+      <h1>Date Schedule for My Bby Girl</h1>
+      <p>A sweet little planner for one very important yes.</p>
+    </div>
+
+    <div class="hearts" aria-hidden="true">
+      <span class="floating-heart" style="--left: 7%; --size: 1.45rem; --duration: 13s; --delay: -1s; --drift: 3rem;">💕</span>
+      <span class="floating-heart" style="--left: 18%; --size: 1.12rem; --duration: 16s; --delay: -5s; --drift: -2rem;">💖</span>
+      <span class="floating-heart" style="--left: 30%; --size: 1.72rem; --duration: 15s; --delay: -7s; --drift: 2.5rem;">✨</span>
+      <span class="floating-heart" style="--left: 43%; --size: 1.18rem; --duration: 18s; --delay: -3s; --drift: -3rem;">🌹</span>
+      <span class="floating-heart" style="--left: 58%; --size: 1.58rem; --duration: 14s; --delay: -8s; --drift: 2rem;">💕</span>
+      <span class="floating-heart" style="--left: 72%; --size: 1.22rem; --duration: 17s; --delay: -4s; --drift: -2.5rem;">💖</span>
+      <span class="floating-heart" style="--left: 84%; --size: 1.8rem; --duration: 19s; --delay: -9s; --drift: 2.75rem;">💕</span>
+      <span class="floating-heart" style="--left: 94%; --size: 1.3rem; --duration: 12s; --delay: -2s; --drift: -1.75rem;">✨</span>
+    </div>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  </main>
+
+  <div class="modal fade" id="mainModal" tabindex="-1" aria-labelledby="mainTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-drag-handle" data-drag-handle>
+          <span>↔ Drag me 💕</span>
+        </div>
+        <div class="modal-body text-center">
+          <span class="modal-kicker">💕 Romantic question</span>
+          <h2 class="romantic-heading heartbeat-title" id="mainTitle">Will you go on a date with me?</h2>
+          <p class="romantic-copy">One tiny tap, one cute plan, and one happy heart waiting for you.</p>
+
+          <div class="button-playground" id="buttonPlayground">
+            <button type="button" class="btn btn-romance btn-yes" id="yesBtn">Yes 💖</button>
+            <button type="button" class="btn btn-romance btn-no" id="noBtn">No</button>
+          </div>
+
+          <div class="view-button-wrap">
+            <button type="button" class="btn btn-soft w-100" id="viewScheduleBtn">View Schedule ✨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal" id="formCard">
+        <div class="modal-drag-handle" data-drag-handle>
+          <span>↔ Drag me 💕</span>
+        </div>
+        <div class="modal-body">
+          <div class="text-center">
+            <span class="modal-kicker">🌹 Date details</span>
+            <h2 class="romantic-heading" id="formTitle">Yay! Let’s plan our date, my love 💕</h2>
+            <p class="romantic-copy">Choose the place, date, and time. I will handle the excitement.</p>
+          </div>
+
+          <form class="love-form needs-validation" id="scheduleForm" novalidate>
+            <div class="mb-3">
+              <label for="placeInput" class="form-label">Place</label>
+              <input type="text" class="form-control" id="placeInput" placeholder="Example: our favorite cafe" required>
+              <div class="invalid-feedback">Please enter our date place.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="dateInput" class="form-label">Date</label>
+              <input type="date" class="form-control" id="dateInput" required>
+              <div class="invalid-feedback">Please choose our date.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="timeInput" class="form-label">Time</label>
+              <input type="time" class="form-control" id="timeInput" required>
+              <div class="invalid-feedback">Please choose our time.</div>
+            </div>
+
+            <div class="alert sweet-message" id="successMessage" role="alert" aria-live="polite">
+              Saved! Our cute little date is ready 💖
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-romance btn-yes w-100">Save Schedule ✨</button>
+              <button type="button" class="btn btn-soft w-100" id="formBackBtn">Back</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-drag-handle" data-drag-handle>
+          <span>↔ Drag me 💕</span>
+        </div>
+        <div class="modal-body">
+          <div class="text-center">
+            <span class="modal-kicker">💖 Our plan</span>
+            <h2 class="romantic-heading" id="viewTitle">Upcoming Schedule to Date With You, Lolove 💖</h2>
+          </div>
+
+          <div class="schedule-card" id="scheduleCard">
+            <div class="schedule-row">
+              <span class="schedule-label">🌹 Place</span>
+              <span class="schedule-value" id="savedPlace">-</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-label">💕 Date</span>
+              <span class="schedule-value" id="savedDate">-</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-label">✨ Time</span>
+              <span class="schedule-value" id="savedTime">-</span>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            No date schedule yet. Say yes first, my love 💕
+          </div>
+
+          <div class="schedule-actions">
+            <button type="button" class="btn btn-soft" id="editScheduleBtn">Edit Schedule</button>
+            <button type="button" class="btn btn-danger-love" id="clearScheduleBtn">Clear Schedule</button>
+            <button type="button" class="btn btn-soft" id="viewBackBtn">Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="music-toggle" id="musicToggle">🎵 Play Music</button>
+  <audio id="bgMusic" autoplay loop preload="auto">
+    <source src="opm-love-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const storageKey = "dateScheduleForMyBbyGirl";
+
+      const mainModalElement = document.getElementById("mainModal");
+      const formModalElement = document.getElementById("formModal");
+      const viewModalElement = document.getElementById("viewModal");
+      const mainModal = new bootstrap.Modal(mainModalElement);
+      const formModal = new bootstrap.Modal(formModalElement);
+      const viewModal = new bootstrap.Modal(viewModalElement);
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const buttonPlayground = document.getElementById("buttonPlayground");
+      const viewScheduleBtn = document.getElementById("viewScheduleBtn");
+
+      const scheduleForm = document.getElementById("scheduleForm");
+      const formCard = document.getElementById("formCard");
+      const placeInput = document.getElementById("placeInput");
+      const dateInput = document.getElementById("dateInput");
+      const timeInput = document.getElementById("timeInput");
+      const successMessage = document.getElementById("successMessage");
+      const formBackBtn = document.getElementById("formBackBtn");
+
+      const scheduleCard = document.getElementById("scheduleCard");
+      const emptyState = document.getElementById("emptyState");
+      const savedPlace = document.getElementById("savedPlace");
+      const savedDate = document.getElementById("savedDate");
+      const savedTime = document.getElementById("savedTime");
+      const editScheduleBtn = document.getElementById("editScheduleBtn");
+      const clearScheduleBtn = document.getElementById("clearScheduleBtn");
+      const viewBackBtn = document.getElementById("viewBackBtn");
+
+      const bgMusic = document.getElementById("bgMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const confettiLayer = document.getElementById("confettiLayer");
+
+      bgMusic.volume = 0.4;
+      bgMusic.muted = false;
+
+      function switchModal(currentElement, nextModal, beforeShow) {
+        const showNext = () => {
+          if (typeof beforeShow === "function") {
+            beforeShow();
+          }
+          nextModal.show();
+        };
+
+        if (currentElement && currentElement.classList.contains("show")) {
+          currentElement.addEventListener("hidden.bs.modal", showNext, { once: true });
+          bootstrap.Modal.getInstance(currentElement).hide();
+          return;
+        }
+
+        showNext();
+      }
+
+      function clamp(value, min, max) {
+        if (min > max) {
+          return Math.min(Math.max(value, max), min);
+        }
+
+        return Math.min(Math.max(value, min), max);
+      }
+
+      function resetDraggableModal(modalElement) {
+        const dialog = modalElement.querySelector(".modal-dialog");
+
+        if (!dialog) {
+          return;
+        }
+
+        dialog.dataset.dragX = "0";
+        dialog.dataset.dragY = "0";
+        dialog.style.transform = "";
+      }
+
+      // Draggable Modal: lets the user move each Bootstrap modal card without moving the background.
+      function initDraggableModals() {
+        document.querySelectorAll(".modal").forEach((modalElement) => {
+          const dialog = modalElement.querySelector(".modal-dialog");
+          const dragHandle = modalElement.querySelector("[data-drag-handle]");
+          let dragState = null;
+
+          if (!dialog || !dragHandle) {
+            return;
+          }
+
+          dragHandle.addEventListener("pointerdown", (event) => {
+            if (event.button !== undefined && event.button !== 0) {
+              return;
+            }
+
+            const currentX = Number(dialog.dataset.dragX || 0);
+            const currentY = Number(dialog.dataset.dragY || 0);
+            const rect = dialog.getBoundingClientRect();
+            const baseLeft = rect.left - currentX;
+            const baseTop = rect.top - currentY;
+            const margin = 8;
+
+            dragState = {
+              pointerId: event.pointerId,
+              startX: event.clientX,
+              startY: event.clientY,
+              startOffsetX: currentX,
+              startOffsetY: currentY,
+              minX: margin - baseLeft,
+              maxX: window.innerWidth - margin - (baseLeft + rect.width),
+              minY: margin - baseTop,
+              maxY: window.innerHeight - margin - (baseTop + rect.height)
+            };
+
+            dialog.classList.add("dragging");
+            dragHandle.setPointerCapture(event.pointerId);
+            event.preventDefault();
+          });
+
+          dragHandle.addEventListener("pointermove", (event) => {
+            if (!dragState || event.pointerId !== dragState.pointerId) {
+              return;
+            }
+
+            const nextX = clamp(
+              dragState.startOffsetX + event.clientX - dragState.startX,
+              dragState.minX,
+              dragState.maxX
+            );
+            const nextY = clamp(
+              dragState.startOffsetY + event.clientY - dragState.startY,
+              dragState.minY,
+              dragState.maxY
+            );
+
+            dialog.dataset.dragX = String(nextX);
+            dialog.dataset.dragY = String(nextY);
+            dialog.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`;
+          });
+
+          const stopDragging = (event) => {
+            if (!dragState || event.pointerId !== dragState.pointerId) {
+              return;
+            }
+
+            if (dragHandle.hasPointerCapture(event.pointerId)) {
+              dragHandle.releasePointerCapture(event.pointerId);
+            }
+
+            dragState = null;
+            dialog.classList.remove("dragging");
+          };
+
+          dragHandle.addEventListener("pointerup", stopDragging);
+          dragHandle.addEventListener("pointercancel", stopDragging);
+          modalElement.addEventListener("shown.bs.modal", () => resetDraggableModal(modalElement));
+        });
+      }
+
+      function showMainModal(fromElement) {
+        switchModal(fromElement, mainModal);
+      }
+
+      function showScheduleForm(fromElement, schedule) {
+        switchModal(fromElement, formModal, () => {
+          fillScheduleForm(schedule || loadSchedule() || {});
+        });
+      }
+
+      function showViewSchedule(fromElement) {
+        switchModal(fromElement, viewModal, renderSchedule);
+      }
+
+      function saveSchedule(schedule) {
+        localStorage.setItem(storageKey, JSON.stringify(schedule));
+      }
+
+      function loadSchedule() {
+        const storedSchedule = localStorage.getItem(storageKey);
+
+        if (!storedSchedule) {
+          return null;
+        }
+
+        try {
+          const schedule = JSON.parse(storedSchedule);
+          if (schedule && schedule.place && schedule.date && schedule.time) {
+            return schedule;
+          }
+        } catch (error) {
+          clearSchedule();
+        }
+
+        return null;
+      }
+
+      function clearSchedule() {
+        localStorage.removeItem(storageKey);
+      }
+
+      function fillScheduleForm(schedule) {
+        placeInput.value = schedule.place || "";
+        dateInput.value = schedule.date || "";
+        timeInput.value = schedule.time || "";
+        placeInput.setCustomValidity("");
+        scheduleForm.classList.remove("was-validated");
+        successMessage.classList.remove("show");
+      }
+
+      function resetScheduleForm() {
+        scheduleForm.reset();
+        placeInput.setCustomValidity("");
+        scheduleForm.classList.remove("was-validated");
+      }
+
+      function formatDate(dateValue) {
+        const date = new Date(dateValue + "T00:00:00");
+        return date.toLocaleDateString(undefined, {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+
+      function renderSchedule() {
+        const schedule = loadSchedule();
+
+        if (!schedule) {
+          scheduleCard.classList.remove("show");
+          emptyState.classList.add("show");
+          return;
+        }
+
+        savedPlace.textContent = schedule.place;
+        savedDate.textContent = formatDate(schedule.date);
+        savedTime.textContent = schedule.time;
+        emptyState.classList.remove("show");
+        scheduleCard.classList.remove("show");
+
+        requestAnimationFrame(() => {
+          scheduleCard.classList.add("show");
+        });
+      }
+
+      function triggerShake() {
+        formCard.classList.remove("shake-now");
+        void formCard.offsetWidth;
+        formCard.classList.add("shake-now");
+      }
+
+      function createHeartConfetti() {
+        const symbols = ["💕", "💖", "💗", "✨", "🌹"];
+        const totalParticles = 42;
+
+        for (let index = 0; index < totalParticles; index += 1) {
+          const particle = document.createElement("span");
+          const spread = Math.random() * 100 - 50;
+          const rise = -90 - Math.random() * 170;
+          const size = 1 + Math.random() * 1.1;
+
+          particle.className = "heart-confetti";
+          particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          particle.style.setProperty("--x", 50 + Math.random() * 16 - 8 + "vw");
+          particle.style.setProperty("--y", 45 + Math.random() * 16 - 8 + "vh");
+          particle.style.setProperty("--move-x", spread + "vw");
+          particle.style.setProperty("--move-y", rise + "px");
+          particle.style.setProperty("--rotate", Math.random() * 240 - 120 + "deg");
+          particle.style.setProperty("--size", size + "rem");
+
+          confettiLayer.appendChild(particle);
+          window.setTimeout(() => particle.remove(), 1500);
+        }
+      }
+
+      async function playMusic() {
+        bgMusic.volume = 0.4;
+        bgMusic.muted = false;
+
+        try {
+          await bgMusic.play();
+          updateMusicButton();
+          return true;
+        } catch (error) {
+          updateMusicButton();
+          return false;
+        }
+      }
+
+      async function tryAutoplayMusic() {
+        bgMusic.volume = 0.4;
+        bgMusic.muted = false;
+        await playMusic();
+      }
+
+      function pauseMusic() {
+        bgMusic.pause();
+        updateMusicButton();
+      }
+
+      function updateMusicButton() {
+        musicToggle.textContent = bgMusic.paused ? "🎵 Play Music" : "⏸ Pause Music";
+      }
+
+      function moveNoButton() {
+        const zoneRect = buttonPlayground.getBoundingClientRect();
+        const buttonRect = noBtn.getBoundingClientRect();
+        const maxX = Math.max(zoneRect.width - buttonRect.width, 0);
+        const maxY = Math.max(zoneRect.height - buttonRect.height, 0);
+        const nextX = Math.random() * maxX;
+        const nextY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = nextX + "px";
+        noBtn.style.top = nextY + "px";
+      }
+
+      function resetNoButtonPosition() {
+        noBtn.style.position = "relative";
+        noBtn.style.left = "";
+        noBtn.style.top = "";
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("focus", moveNoButton);
+      noBtn.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        moveNoButton();
+      }, { passive: false });
+      noBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        moveNoButton();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        yesBtn.disabled = true;
+        playMusic();
+        createHeartConfetti();
+
+        window.setTimeout(() => {
+          yesBtn.disabled = false;
+          showScheduleForm(mainModalElement, loadSchedule() || {});
+        }, 950);
+      });
+
+      viewScheduleBtn.addEventListener("click", () => {
+        showViewSchedule(mainModalElement);
+      });
+
+      formBackBtn.addEventListener("click", () => {
+        showMainModal(formModalElement);
+      });
+
+      viewBackBtn.addEventListener("click", () => {
+        showMainModal(viewModalElement);
+      });
+
+      editScheduleBtn.addEventListener("click", () => {
+        showScheduleForm(viewModalElement, loadSchedule() || {});
+      });
+
+      clearScheduleBtn.addEventListener("click", () => {
+        clearSchedule();
+        renderSchedule();
+      });
+
+      placeInput.addEventListener("input", () => {
+        placeInput.setCustomValidity(placeInput.value.trim() ? "" : "Please enter our date place.");
+      });
+
+      scheduleForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        placeInput.setCustomValidity(placeInput.value.trim() ? "" : "Please enter our date place.");
+
+        if (!scheduleForm.checkValidity()) {
+          scheduleForm.classList.add("was-validated");
+          successMessage.classList.remove("show");
+          triggerShake();
+          return;
+        }
+
+        const schedule = {
+          place: placeInput.value.trim(),
+          date: dateInput.value,
+          time: timeInput.value
+        };
+
+        saveSchedule(schedule);
+        successMessage.classList.add("show");
+        scheduleForm.classList.remove("was-validated");
+
+        window.setTimeout(() => {
+          resetScheduleForm();
+          successMessage.classList.remove("show");
+          showMainModal(formModalElement);
+        }, 1100);
+      });
+
+      musicToggle.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          playMusic();
+        } else {
+          pauseMusic();
+        }
+      });
+
+      bgMusic.addEventListener("play", updateMusicButton);
+      bgMusic.addEventListener("pause", updateMusicButton);
+      mainModalElement.addEventListener("shown.bs.modal", resetNoButtonPosition);
+
+      initDraggableModals();
+      mainModal.show();
+      window.setTimeout(tryAutoplayMusic, 350);
+    });
+  </script>
+</body>
+</html>
